@@ -35,6 +35,14 @@ npx wunderui-cli add button badge input
 
 Then import the styles once (step 3) and use the components (step 4). `npx wunderui-cli list --components` shows all 89.
 
+**With the shadcn CLI:** the free components are also a shadcn registry. In a project with a `components.json`, add one by URL:
+
+```bash
+npx shadcn@latest add https://wunderui.com/r/button.json
+```
+
+This writes to `components/wunderui/` and `lib/wunderui/`, so your own components stay as they are. Import `components/wunderui/wunderui.css` after Tailwind (it replaces an existing shadcn theme), then `import { Button } from "@/components/wunderui/ui/button"`.
+
 **By hand:**
 
 **1. Get the source** and copy `components/`, `lib/` and `styles/wunderui.css` into your source root (where `@/` points):

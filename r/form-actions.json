@@ -5,7 +5,6 @@
   "description": "The row of buttons at the end of a form, aligned right, left or spread to both edges.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "class-variance-authority@^0.7.1",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"

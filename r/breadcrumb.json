@@ -4,7 +4,6 @@
   "title": "Breadcrumb",
   "description": "Shows the user's location in a hierarchy, in the `plain`, `contained` or `underline` look.",
   "dependencies": [
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

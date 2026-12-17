@@ -8,7 +8,6 @@
     "@tiptap/extension-placeholder@^3",
     "@tiptap/react@^3",
     "@tiptap/starter-kit@^3",
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

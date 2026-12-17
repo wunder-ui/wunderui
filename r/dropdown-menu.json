@@ -5,7 +5,6 @@
   "description": "A menu of actions: icons, shortcuts, checkbox and radio entries, submenus, two-line entries, loading and empty states.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

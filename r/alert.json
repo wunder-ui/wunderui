@@ -4,7 +4,6 @@
   "title": "Alert",
   "description": "An inline banner in 5 colors and 2 sizes, with an optional close button and action.",
   "dependencies": [
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

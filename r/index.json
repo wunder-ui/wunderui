@@ -16,7 +16,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -36,7 +35,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -55,7 +53,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -73,7 +70,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -90,7 +86,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -107,7 +102,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -125,7 +119,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -146,7 +139,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -164,7 +156,6 @@
         "lib/utils.ts"
       ],
       "dependencies": [
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -188,7 +179,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -206,7 +196,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -240,7 +229,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -264,7 +252,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -300,7 +287,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -326,7 +312,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -403,7 +388,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -424,7 +408,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -445,7 +428,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -464,7 +446,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -497,7 +478,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -542,7 +522,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -574,7 +553,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -635,7 +613,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -682,7 +659,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -727,7 +703,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -772,7 +747,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -801,7 +775,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -846,7 +819,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -863,7 +835,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -880,7 +851,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -898,7 +868,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -915,7 +884,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -939,7 +907,6 @@
         "@tiptap/extension-placeholder",
         "@tiptap/react",
         "@tiptap/starter-kit",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -961,7 +928,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -993,7 +959,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1025,7 +990,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1057,7 +1021,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1089,7 +1052,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1110,7 +1072,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1184,7 +1145,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1202,7 +1162,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1233,7 +1192,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1267,7 +1225,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1291,7 +1248,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1308,7 +1264,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1338,7 +1293,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1354,7 +1308,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1370,7 +1323,6 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "@wunderui/react",
         "cn",
         "lucide-react"
       ]
@@ -1437,7 +1389,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1471,7 +1422,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1505,7 +1455,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1539,7 +1488,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1573,7 +1521,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1607,7 +1554,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1641,7 +1587,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1675,7 +1620,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1699,7 +1643,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1723,7 +1666,6 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "@wunderui/react",
         "class-variance-authority",
         "cn",
         "lucide-react"

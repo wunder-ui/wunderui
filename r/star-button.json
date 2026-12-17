@@ -5,7 +5,6 @@
   "description": "A favourite toggle: an outline star that fills yellow, with a Tooltip that reads Star or Unstar.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "class-variance-authority@^0.7.1",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"

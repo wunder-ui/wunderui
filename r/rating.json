@@ -4,7 +4,6 @@
   "title": "Rating",
   "description": "An interactive star rating input.",
   "dependencies": [
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

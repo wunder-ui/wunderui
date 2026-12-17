@@ -4,7 +4,6 @@
   "title": "File Tree",
   "description": "An indented list of folders and files: a tree with arrow-key navigation whose folders open and close, and onSelect reports the chosen file or folder.",
   "dependencies": [
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],

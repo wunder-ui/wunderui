@@ -4,7 +4,6 @@
   "title": "Trend Chip",
   "description": "A small pill showing a change, up or down, in seven icon styles.",
   "dependencies": [
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],
