@@ -5,7 +5,6 @@
   "description": "A single choice that is on or off, with an indeterminate state for “some selected”.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "class-variance-authority@^0.7.1",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"

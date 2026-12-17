@@ -5,7 +5,6 @@
   "description": "A line of text followed by a link, like “Don't have an account? Sign up”, or a back link with an arrow.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "class-variance-authority@^0.7.1",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"

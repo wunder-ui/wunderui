@@ -5,7 +5,6 @@
   "description": "An input combined with a filterable list of predefined items to select.",
   "dependencies": [
     "@base-ui/react@^1.8.0",
-    "@wunderui/react",
     "cn@^0.3.0",
     "lucide-react@^1.46.0"
   ],
