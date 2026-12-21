@@ -720,6 +720,13 @@
 
   --scale-press: 0.97;   /* pressed button */
   --scale-enter: 0.96;   /* dialog arriving */
+  --scale-hover: 1.05;   /* image zoom inside a hovered card, never the card itself */
+
+  /* Stagger: the delay between neighbouring items entering one after another. A delay, not a
+     duration, so it has no utility: transition-delay: calc(var(--duration-stagger) * i).
+     At most five staggered items; exits leave together, without a stagger. */
+  --duration-stagger: 40ms;       /* menu entries, links, list rows */
+  --duration-stagger-grid: 50ms;  /* grid cells, chart bars */
 }
 
 /* ---------------------------------------------------------------- density
@@ -809,21 +816,22 @@
   }
 }
 
-/* Icon stroke weight (owner rule, 13 Nov 2026). Lucide icons carry the library default 2 as an attribute; CSS outranks
+/* Icon stroke weight (owner rule, 13 Nov 2026). WunderIcons carry 1.5 as an attribute, Lucide icons 2; CSS outranks
    it, so the rules below pick by value and never touch a weight a component sets on purpose (check marks at 3, 1.75):
    - icons of the library: 1.5 (a 16 px icon then draws a 1 px line);
    - icons on a button face (Button, IconButton, split button): 2, because a 1 px line on a dark fill looks thin and
      soft; this also lifts an explicit 1.5 there;
    - icons of 12 px and smaller keep 2 (or are lifted from 1.5 to 2): 1.5 is too thin at that size.
+   A WunderIcon with `absoluteStrokeWidth` has its line in pixels already, so the rules leave it alone.
    Utilities such as `stroke-[…]` still win (they sit in the utilities layer). */
 @layer base {
-  [data-slot] svg.lucide[stroke-width="2"]:where(:not(.size-3,.size-2\.5,.size-2,.size-\[10px\],.size-\[11px\],.size-\[12px\])) {
+  [data-slot] :is(svg.wunder-icon:not([data-absolute-stroke]), svg.lucide)[stroke-width="2"]:where(:not(.size-3,.size-2\.5,.size-2,.size-\[10px\],.size-\[11px\],.size-\[12px\])) {
     stroke-width: 1.5;
   }
-  svg.lucide:is(.size-3,.size-2\.5,.size-2,.size-\[10px\],.size-\[11px\],.size-\[12px\])[stroke-width="1.5"] {
+  :is(svg.wunder-icon:not([data-absolute-stroke]), svg.lucide):is(.size-3,.size-2\.5,.size-2,.size-\[10px\],.size-\[11px\],.size-\[12px\])[stroke-width="1.5"] {
     stroke-width: 2;
   }
-  :is([data-slot="button"], [data-slot="icon-button"], [data-slot="split-button-action"], [data-slot="split-button-menu"]) svg.lucide:is([stroke-width="1.5"], [stroke-width="2"]) {
+  :is([data-slot="button"], [data-slot="icon-button"], [data-slot="split-button-action"], [data-slot="split-button-menu"]) :is(svg.wunder-icon:not([data-absolute-stroke]), svg.lucide):is([stroke-width="1.5"], [stroke-width="2"]) {
     stroke-width: 2;
   }
 }
@@ -940,11 +948,15 @@
      draws no rectangle of its own inside the field. */
   /* `:hover` too: the inner control's own `focus-ring` has a `:focus-visible:hover` rule that otherwise wins while the
      pointer rests on the field and draws two lines beside the icon (owner, Nov 14 2026). */
+  /* `!important` (owner, Nov 28 2026): the field ring of `focus-ring` is a box-shadow behind `:is(input, …,
+     [role="combobox"])`, which outweighs this selector, and a variant such as `aria-invalid:focus-ring-error` adds
+     more weight still, so the two lines came back. Inside a wrapper that draws the focus, the control never draws
+     its own, whatever classes it carries. */
   & :is(input, textarea):focus-visible,
   & :is(input, textarea):focus-visible:hover {
-    outline: none;
-    border-color: transparent;
-    box-shadow: none;
+    outline: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
 }
 @utility focus-ring-within-error {
@@ -968,12 +980,13 @@
     }
   }
   /* `:hover` too: the inner control's own `focus-ring` has a `:focus-visible:hover` rule that otherwise wins while the
-     pointer rests on the field and draws two lines beside the icon (owner, Nov 14 2026). */
+     pointer rests on the field and draws two lines beside the icon (owner, Nov 14 2026). `!important` for the same
+     reason as in `focus-ring-within` (owner, Nov 28 2026). */
   & :is(input, textarea):focus-visible,
   & :is(input, textarea):focus-visible:hover {
-    outline: none;
-    border-color: transparent;
-    box-shadow: none;
+    outline: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
 }
 

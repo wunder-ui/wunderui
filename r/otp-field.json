@@ -12,6 +12,12 @@
   ],
   "files": [
     {
+      "path": "components/blocks/otp-field-parts.tsx",
+      "type": "registry:component",
+      "target": "components/blocks/otp-field-parts.tsx",
+      "content": "\"use client\"\nimport { OtpFieldCode, type OtpFieldCodeProps } from \"@/components/ui/otp-field\"\n\n/* ------------------------------------------------------------------ */\n/* OTP Code Input — deprecated alias of OtpFieldCode                   */\n/* ------------------------------------------------------------------ */\n\n/** @deprecated Use `OtpFieldCodeProps`. */\ntype OtpCodeInputProps = OtpFieldCodeProps\n\n/** @deprecated Use `OtpFieldCode` (same props). */\nconst OtpCodeInput = OtpFieldCode\n\nexport { OtpCodeInput }\nexport type { OtpCodeInputProps }\n"
+    },
+    {
       "path": "components/ui/otp-field.tsx",
       "type": "registry:ui",
       "target": "components/ui/otp-field.tsx",

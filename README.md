@@ -56,7 +56,7 @@ Files with the same name as components already in your project (`button.tsx`, `b
 **2. Install the dependencies:**
 
 ```bash
-npm install @base-ui/react @tiptap/extension-placeholder @tiptap/react @tiptap/starter-kit class-variance-authority cn lucide-react next-themes tw-animate-css
+npm install @base-ui/react @tiptap/extension-placeholder @tiptap/react @tiptap/starter-kit @wunderui/icons class-variance-authority cn next-themes tw-animate-css
 ```
 
 **3. Add the styles** to your Tailwind entry file, after Tailwind:

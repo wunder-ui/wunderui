@@ -6,11 +6,13 @@ import { cn } from "@/lib/utils"
 
 /** A fixed-point-in-range gauge (e.g. disk usage, a score) — visually like
  *  Progress, but semantically for a static value rather than a task's
- *  completion percentage. */
-function Meter({ className, children, value, ...props }: MeterPrimitive.Root.Props) {
+ *  completion percentage. `locale` sets the value text; the default `en-US`
+ *  keeps server and browser the same. */
+function Meter({ className, children, value, locale = "en-US", ...props }: MeterPrimitive.Root.Props) {
   return (
     <MeterPrimitive.Root
       value={value}
+      locale={locale}
       data-slot="meter"
       className={cn("flex flex-wrap gap-3", className)}
       {...props}

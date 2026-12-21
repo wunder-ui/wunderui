@@ -48,12 +48,17 @@ const NAV_BUTTON =
 const EDGE_BUTTON =
   "min-w-(--control-sm) border border-border bg-card px-1 text-text-secondary transition-colors duration-fast ease-entrance hover:bg-bg-page active:bg-subtle disabled:pointer-events-none disabled:opacity-40"
 
-/** How the current page is drawn: `primary` fills it with the brand colour (default), `subtle` marks it with a quiet `bg-subtle` surface. */
-type PaginationCurrentStyle = "primary" | "subtle"
+/**
+ * How the current page is drawn: `primary` fills it with the brand colour (default), `subtle` marks it with a quiet
+ * `bg-subtle` surface, `neutral` fills it black (white in dark mode) like a neutral selected state.
+ */
+type PaginationCurrentStyle = "primary" | "subtle" | "neutral"
 
 const CURRENT_CLASSES: Record<PaginationCurrentStyle, string> = {
   primary: "bg-primary text-primary-foreground",
   subtle: "bg-subtle text-foreground hover:bg-bg-page active:bg-subtle",
+  // hover and active keep the fill (a slightly softer foreground), so the current page never turns light
+  neutral: "bg-foreground text-background hover:bg-foreground/90 active:bg-foreground/80",
 }
 
 type PaginationProps = {
@@ -65,7 +70,7 @@ type PaginationProps = {
   shape?: PaginationShape
   /** Adds "First page" and "Last page" as their own buttons at the two ends. */
   showEdges?: boolean
-  /** Figma "Current style": the current page in the brand colour or on a subtle surface. Default "primary". */
+  /** Figma "Current style": the current page in the brand colour, on a subtle surface or neutral (black). Default "primary". */
   currentStyle?: PaginationCurrentStyle
 }
 

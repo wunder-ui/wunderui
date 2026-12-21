@@ -150,7 +150,9 @@ function TabItem({ active, count, children, onClick, className, ...props }: TabI
       data-slot="tab-item"
       onClick={onClick}
       {...props}
-      className={cn("group/tab-item -mb-px flex shrink-0 flex-col gap-2 rounded-sm pt-2 text-sm font-medium whitespace-nowrap transition-colors duration-fast ease-entrance outline-none focus-ring focus-visible:-outline-offset-2! disabled:pointer-events-none disabled:opacity-40", active ? "text-text-link" : "text-text-secondary hover:text-foreground", className)}
+      // An underline tab draws no focus ring (owner, 29 Nov 2026): keyboard focus shows in the text colour and, on an
+      // inactive tab, the grey underline it shows on hover.
+      className={cn("group/tab-item -mb-px flex shrink-0 flex-col gap-2 rounded-sm pt-2 text-sm font-medium whitespace-nowrap transition-colors duration-fast ease-entrance outline-none focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-40", active ? "text-text-link" : "text-text-secondary hover:text-foreground", className)}
     >
       <span className="flex items-center gap-2">
         {children}
@@ -161,7 +163,7 @@ function TabItem({ active, count, children, onClick, className, ...props }: TabI
         )}
       </span>
       {/* The bar overlaps the 1 px line of the TabBar (-mb-px on the tab): the underline, active or on hover, sits exactly on the divider. */}
-      <span className={cn("h-0.5 w-full rounded-full transition-colors duration-fast ease-entrance", active ? "bg-primary" : "bg-transparent group-hover/tab-item:bg-border-control")} />
+      <span className={cn("h-0.5 w-full rounded-full transition-colors duration-fast ease-entrance", active ? "bg-primary" : "bg-transparent group-hover/tab-item:bg-border-control group-focus-visible/tab-item:bg-border-control")} />
     </button>
   )
 }

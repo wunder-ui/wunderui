@@ -280,6 +280,19 @@ function DropdownMenuSubContent({
 
 /** The check confirms instantly: opacity and scale, duration-instant. */
 // keepMounted leaves the unchecked indicators in the DOM (so they can animate in): hide them while unchecked
+/** How a checked entry is marked: `check` (the plain check, default) or `circle` (a filled indigo disc with a white check). */
+type DropdownMenuIndicator = "check" | "circle"
+
+/** The filled indigo disc with a white check: drawn with fixed fills, so hover and highlight never recolour it. */
+function CircleCheck() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="size-4 shrink-0" data-slot="dropdown-menu-circle-check">
+      <circle cx="8" cy="8" r="8" fill="var(--indigo-600)" />
+      <path d="M4.75 8.25 7 10.5l4.25-4.75" fill="none" stroke="var(--neutral-white)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 const INDICATOR_MOTION =
   "transition-[opacity,scale] duration-instant ease-entrance motion-reduce:transition-none data-starting-style:scale-50 data-starting-style:opacity-0 data-ending-style:opacity-0 data-unchecked:scale-50 data-unchecked:opacity-0"
 
@@ -298,9 +311,12 @@ function DropdownMenuCheckboxItem({
   checked,
   inset,
   indeterminate,
+  indicator = "check",
   ...props
 }: MenuPrimitive.CheckboxItem.Props & {
   inset?: boolean
+  /** `circle` marks a checked entry with a filled indigo disc and a white check instead of the plain check. */
+  indicator?: DropdownMenuIndicator
   /** The mixed state (some, not all). Shows a dash and `aria-checked="mixed"`; ignores `checked`. */
   indeterminate?: boolean
 }) {
@@ -320,7 +336,7 @@ function DropdownMenuCheckboxItem({
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
         <MenuPrimitive.CheckboxItemIndicator keepMounted className={INDICATOR_MOTION}>
-          <Icon name="check" />
+          {indicator === "circle" ? <CircleCheck /> : <Icon name="check" />}
         </MenuPrimitive.CheckboxItemIndicator>
         <Icon
           name="minus"
@@ -348,9 +364,12 @@ function DropdownMenuRadioItem({
   className,
   children,
   inset,
+  indicator = "check",
   ...props
 }: MenuPrimitive.RadioItem.Props & {
   inset?: boolean
+  /** `circle` marks the picked entry with a filled indigo disc and a white check instead of the plain check. */
+  indicator?: DropdownMenuIndicator
 }) {
   return (
     <MenuPrimitive.RadioItem
@@ -365,7 +384,7 @@ function DropdownMenuRadioItem({
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <MenuPrimitive.RadioItemIndicator keepMounted className={INDICATOR_MOTION}>
-          <Icon name="check" />
+          {indicator === "circle" ? <CircleCheck /> : <Icon name="check" />}
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}

@@ -22,6 +22,8 @@ function Progress({
   valuePosition,
   min = 0,
   max = 100,
+  // a fixed default: server and browser print the same value text
+  locale = "en-US",
   ...props
 }: ProgressProps) {
   const percent =
@@ -40,6 +42,7 @@ function Progress({
         value={value}
         min={min}
         max={max}
+        locale={locale}
         data-slot="progress"
         className={cn("flex flex-wrap gap-3", className)}
         {...props}
@@ -60,6 +63,7 @@ function Progress({
       value={value}
       min={min}
       max={max}
+      locale={locale}
       data-slot="progress"
       data-value-position={valuePosition}
       className={cn(

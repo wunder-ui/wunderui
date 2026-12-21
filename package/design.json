@@ -1,10 +1,10 @@
 {
   "$schema": "https://wunderui.com/design.schema.json",
   "name": "@wunderui/react",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "WunderUI Free — the free components of the WunderUI design system for React.",
   "site": "https://wunderui.com",
-  "generatedAt": "2026-11-20",
+  "generatedAt": "2026-12-20",
   "install": {
     "package": "npm install @wunderui/react",
     "import": "import { Button, Card } from \"@wunderui/react\"",
@@ -20,7 +20,7 @@
   "counts": {
     "components": 89,
     "categories": 2,
-    "exports": 438,
+    "exports": 439,
     "free": 89
   },
   "plans": {
@@ -445,6 +445,21 @@
         "token": "--scale-enter",
         "value": "0.96",
         "use": "Dialog arriving."
+      },
+      {
+        "token": "--scale-hover",
+        "value": "1.05",
+        "use": "Image zoom inside a hovered card. Never the card itself."
+      },
+      {
+        "token": "--duration-stagger",
+        "value": "40ms",
+        "use": "Delay between neighbouring items entering: menu entries, links, list rows."
+      },
+      {
+        "token": "--duration-stagger-grid",
+        "value": "50ms",
+        "use": "Delay between grid cells and chart bars."
       }
     ],
     "rules": [
@@ -452,6 +467,7 @@
       "**Only `transform` and `opacity`.** Everything else goes through layout or paint. Height animates via `grid-template-rows: 0fr → 1fr`, never via `height`.",
       "**Entrances decelerate, exits accelerate.** `ease-entrance` in, `ease-exit` out — and the exit is one step shorter on the duration scale, never the entrance duration reversed.",
       "**Never fade in the LCP element.** An element at `opacity: 0` is not an LCP candidate, so a 600ms hero fade adds 600ms to your LCP. Render headline copy at full opacity; animate `transform` only.",
+      "**Stagger with the tokens, sparingly.** `transition-delay: calc(var(--duration-stagger) * i)`, `--duration-stagger-grid` for grids and chart bars. At most five items; exits leave together, without a stagger.",
       "**Restrain the travel.** Anything anchored to a trigger moves `--travel-xs` or `--travel-sm`. A menu that slides 20px looks like it fell in.",
       "**One overshoot per screen.** `ease-overshoot` is punctuation. Two of them on one view and the interface reads as a toy. Never on a data value: a bar, gauge or bubble that swings past its number shows a wrong number for a moment.",
       "**Reduced motion is opt-in, not a kill switch.** Wrap the animation in `@media (prefers-reduced-motion: no-preference)` so the still state is the default and you cannot forget a selector. Reduced means calmer, not nothing: drop transforms and travel, keep opacity and colour changes (rule 15).",
@@ -857,7 +873,7 @@
           }
         }
       ],
-      "example": "<AccordionTrigger icon={<Zap />} indicatorVariant=\"plus\">Accordion open</AccordionTrigger>\n<AccordionTrigger indicatorVariant=\"button\">Accordion item</AccordionTrigger>",
+      "example": "<AccordionTrigger icon={<BoltIcon />} indicatorVariant=\"plus\">Accordion open</AccordionTrigger>\n<AccordionTrigger indicatorVariant=\"button\">Accordion item</AccordionTrigger>",
       "docs": "https://wunderui.com/components/accordion",
       "source": "https://github.com/wunder-ui/wunderui/blob/main/components/ui/accordion.tsx",
       "sourceRaw": "https://raw.githubusercontent.com/wunder-ui/wunderui/main/components/ui/accordion.tsx",
@@ -1767,7 +1783,7 @@
             },
             {
               "name": "Person Cell",
-              "slug": "person-cell",
+              "slug": "avatar#label",
               "text": "an avatar with a name and a role in a table or a list"
             }
           ]
@@ -3512,7 +3528,7 @@
             "required": false,
             "parent": "Badge",
             "marker": 2,
-            "description": "A Lucide icon as a child, or a dot. The icon is 12 px on a small badge and 14 px on a medium one, follows the label color, and sits 4 or 6 px before it."
+            "description": "An icon as a child, or a dot. The icon is 12 px on a small badge and 14 px on a medium one, follows the label color, and sits 4 or 6 px before it."
           },
           {
             "name": "Label",
@@ -4659,12 +4675,12 @@
               "text": "moving through the pages of one list"
             },
             {
-              "name": "Stepper",
+              "name": "stepper",
               "slug": "stepper",
               "text": "the steps of a process, in a fixed order"
             },
             {
-              "name": "Sidebar",
+              "name": "sidebar",
               "slug": "sidebar",
               "text": "the whole tree of an app, always on screen"
             }
@@ -6150,7 +6166,7 @@
             "required": true,
             "parent": "IconButton",
             "marker": 2,
-            "description": "The child: a Lucide icon with a 1.5 stroke, sized 16, 18, 20, 22 or 24 px by button size, in the text colour. The whole square is the hit area."
+            "description": "The child: an icon with a 1.5 stroke, sized 16, 18, 20, 22 or 24 px by button size, in the text colour. The whole square is the hit area."
           },
           {
             "name": "IconButtonTextCell",
@@ -6285,7 +6301,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Plus } from \"lucide-react\"\nimport { IconButton } from \"@/components/ui/icon-button\"\n\nexport function AddMember() {\n  return (\n    <IconButton variant=\"plain\" aria-label=\"Add member\">\n      <Plus />\n    </IconButton>\n  )\n}",
+          "code": "import { AddIcon } from \"@wunderui/icons\"\nimport { IconButton } from \"@/components/ui/icon-button\"\n\nexport function AddMember() {\n  return (\n    <IconButton variant=\"plain\" aria-label=\"Add member\">\n      <AddIcon />\n    </IconButton>\n  )\n}",
           "expected": "You see one 36 px square button with a white fill, a thin border and a plus icon."
         },
         "apiNotes": {
@@ -11903,7 +11919,7 @@
         "ProgressValue",
         "ProgressValuePosition"
       ],
-      "props": "function Progress({ className, children, value, valuePosition, min, max, ...props }: ProgressProps): React.JSX.Element;",
+      "props": "function Progress({ className, children, value, valuePosition, min, max, locale, ...props }: ProgressProps): React.JSX.Element;",
       "api": [
         {
           "name": "Progress",
@@ -11937,6 +11953,7 @@
             {
               "name": "locale",
               "type": "Intl.LocalesArgument",
+              "default": "\"en-US\"",
               "description": "The locale used by `Intl.NumberFormat` when formatting the value. Defaults to the user's runtime locale."
             },
             {
@@ -14571,10 +14588,11 @@
               "type": "PaginationCurrentStyle",
               "values": [
                 "primary",
+                "neutral",
                 "subtle"
               ],
               "default": "\"primary\"",
-              "description": "Figma \"Current style\": the current page in the brand colour or on a subtle surface. Default \"primary\"."
+              "description": "Figma \"Current style\": the current page in the brand colour, on a subtle surface or neutral (black). Default \"primary\"."
             },
             {
               "name": "shape",
@@ -14804,7 +14822,7 @@
             "required": true,
             "parent": "Pagination",
             "marker": 4,
-            "description": "The page you are on, marked as the current page. Primary fills it with the brand colour, subtle sets it on a quiet surface."
+            "description": "The page you are on, marked as the current page. Primary fills it with the brand colour, subtle sets it on a quiet surface, neutral fills it black."
           },
           {
             "name": "Ellipsis",
@@ -15045,7 +15063,7 @@
             "description": "`rounded` gives the buttons 8 px corners and is the default; `pill` rounds every button fully."
           },
           "Pagination.currentStyle": {
-            "description": "How the current page is drawn: `primary` fills it with the brand colour and is the default, `subtle` marks it with a quiet surface."
+            "description": "How the current page is drawn: `primary` fills it with the brand colour and is the default, `subtle` marks it with a quiet surface, `neutral` fills it with the foreground colour (black in light mode). `data table` forwards it as `paginationStyle`."
           },
           "PaginationSimple.shape": {
             "description": "`rounded` gives both buttons 8 px corners and is the default; `pill` rounds them fully."
@@ -16393,7 +16411,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Link2 } from \"lucide-react\"\nimport { IconButton } from \"@/components/ui/icon-button\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\nexport function CopyLink() {\n  return (\n    <Tooltip>\n      <TooltipTrigger describe={false} render={<IconButton variant=\"plain\" aria-label=\"Copy link\" />}>\n        <Link2 />\n      </TooltipTrigger>\n      <TooltipContent shortcut=\"⌘L\">Copy link</TooltipContent>\n    </Tooltip>\n  )\n}",
+          "code": "import { LinkIcon } from \"@wunderui/icons\"\nimport { IconButton } from \"@/components/ui/icon-button\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\nexport function CopyLink() {\n  return (\n    <Tooltip>\n      <TooltipTrigger describe={false} render={<IconButton variant=\"plain\" aria-label=\"Copy link\" />}>\n        <LinkIcon />\n      </TooltipTrigger>\n      <TooltipContent shortcut=\"⌘L\">Copy link</TooltipContent>\n    </Tooltip>\n  )\n}",
           "expected": "A 36 px icon button. Hover it or focus it with Tab and a small dark tooltip with the text Copy link and a ⌘L chip appears above it."
         },
         "apiNotes": {
@@ -17221,7 +17239,7 @@
             "required": false,
             "parent": "DialogHeader",
             "marker": 4,
-            "description": "A round 40 px icon above the title in a default, warning or destructive look. Pass a Lucide icon as its child."
+            "description": "A round 40 px icon above the title in a default, warning or destructive look. Pass a WunderIcon as its child."
           },
           {
             "name": "DialogTitle",
@@ -17361,7 +17379,7 @@
               "text": "confirming an action that deletes data or removes access"
             },
             {
-              "name": "Sheet",
+              "name": "sheet",
               "slug": "sheet",
               "text": "a long form or a detail view that needs more room"
             },
@@ -18480,7 +18498,7 @@
             "description": "The tint of the tile and its default icon: `default` (indigo, circle-alert), `warning` (the warning triangle) or `destructive` (red, trash-2)."
           },
           "AlertDialogIcon.icon": {
-            "description": "Replaces the default icon of the variant with your own. Use a Lucide icon."
+            "description": "Replaces the default icon of the variant with your own. Use a WunderIcon."
           },
           "AlertDialogIcon.children": {
             "description": "Replaces the icon too; it wins over `icon`."
@@ -19711,7 +19729,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Bold } from \"lucide-react\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\nexport function BoldToggle() {\n  return (\n    <Toggle aria-label=\"Bold\" defaultPressed>\n      <Bold strokeWidth={1.5} />\n    </Toggle>\n  )\n}",
+          "code": "import { TextBoldIcon } from \"@wunderui/icons\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\nexport function BoldToggle() {\n  return (\n    <Toggle aria-label=\"Bold\" defaultPressed>\n      <TextBoldIcon strokeWidth={1.5} />\n    </Toggle>\n  )\n}",
           "expected": "A 36 px square button with a bold icon on the indigo tint. Press it, or press Enter or Space while it has focus, to turn it off."
         },
         "apiNotes": {
@@ -20204,7 +20222,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Wallet } from \"lucide-react\"\nimport { IconTile } from \"@wunderui/react\"\n\nexport function Payouts() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <IconTile icon={<Wallet />} tone=\"green\" size={36} />\n      <span className=\"text-sm font-medium\">Payouts</span>\n    </div>\n  )\n}",
+          "code": "import { WalletIcon } from \"@wunderui/icons\"\nimport { IconTile } from \"@wunderui/react\"\n\nexport function Payouts() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <IconTile icon={<WalletIcon />} tone=\"green\" size={36} />\n      <span className=\"text-sm font-medium\">Payouts</span>\n    </div>\n  )\n}",
           "expected": "You see a 36 px light green tile with a green wallet icon beside the word Payouts."
         },
         "apiNotes": {
@@ -20805,7 +20823,7 @@
         "MeterTrack",
         "MeterValue"
       ],
-      "props": "function Meter({ className, children, value, ...props }: Meter.Root.Props): React.JSX.Element;",
+      "props": "function Meter({ className, children, value, locale, ...props }: Meter.Root.Props): React.JSX.Element;",
       "api": [
         {
           "name": "Meter",
@@ -20839,6 +20857,7 @@
             {
               "name": "locale",
               "type": "Intl.LocalesArgument",
+              "default": "\"en-US\"",
               "description": "The locale used by `Intl.NumberFormat` when formatting the value. Defaults to the user's runtime locale."
             },
             {
@@ -21715,7 +21734,7 @@
             "slot": "spinner",
             "required": true,
             "marker": 1,
-            "description": "A Lucide loader icon that turns once a second, 16 px and muted by default, announced as Loading. Pass an aria-label to say what is loading, or hide it when a visible text already does."
+            "description": "A loader icon that turns once a second, 16 px and muted by default, announced as Loading. Pass an aria-label to say what is loading, or hide it when a visible text already does."
           }
         ]
       },
@@ -22228,7 +22247,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Bold, Italic } from \"lucide-react\"\nimport { Toolbar, ToolbarButton, ToolbarGroup } from \"@/components/ui/toolbar\"\n\nexport function Formatting() {\n  return (\n    <Toolbar aria-label=\"Text formatting\">\n      <ToolbarGroup>\n        <ToolbarButton aria-label=\"Bold\">\n          <Bold />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Italic\">\n          <Italic />\n        </ToolbarButton>\n      </ToolbarGroup>\n    </Toolbar>\n  )\n}",
+          "code": "import { TextBoldIcon, TextItalicIcon } from \"@wunderui/icons\"\nimport { Toolbar, ToolbarButton, ToolbarGroup } from \"@/components/ui/toolbar\"\n\nexport function Formatting() {\n  return (\n    <Toolbar aria-label=\"Text formatting\">\n      <ToolbarGroup>\n        <ToolbarButton aria-label=\"Bold\">\n          <TextBoldIcon />\n        </ToolbarButton>\n        <ToolbarButton aria-label=\"Italic\">\n          <TextItalicIcon />\n        </ToolbarButton>\n      </ToolbarGroup>\n    </Toolbar>\n  )\n}",
           "expected": "A framed row with two 32 px icon buttons, bold and italic. Tab puts focus on the first one, and arrow keys move between them."
         },
         "apiNotes": {
@@ -22636,6 +22655,16 @@
               "name": "indeterminate",
               "type": "boolean",
               "description": "The mixed state (some, not all). Shows a dash and `aria-checked=\"mixed\"`; ignores `checked`."
+            },
+            {
+              "name": "indicator",
+              "type": "DropdownMenuIndicator",
+              "values": [
+                "circle",
+                "check"
+              ],
+              "default": "\"check\"",
+              "description": "`circle` marks a checked entry with a filled indigo disc and a white check instead of the plain check."
             },
             {
               "name": "inset",
@@ -23048,6 +23077,16 @@
             {
               "name": "id",
               "type": "string"
+            },
+            {
+              "name": "indicator",
+              "type": "DropdownMenuIndicator",
+              "values": [
+                "circle",
+                "check"
+              ],
+              "default": "\"check\"",
+              "description": "`circle` marks the picked entry with a filled indigo disc and a white check instead of the plain check."
             },
             {
               "name": "inset",
@@ -23769,7 +23808,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { Button } from \"@/components/ui/button\"\nimport { ChevronDown } from \"lucide-react\"\n\nexport function ProjectActions() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"plain\" />}>\n        Options\n        <ChevronDown data-icon=\"inline-end\" />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>Rename</DropdownMenuItem>\n        <DropdownMenuItem>Duplicate</DropdownMenuItem>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem variant=\"destructive\">Delete project</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
+          "code": "import {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\nimport { Button } from \"@/components/ui/button\"\nimport { ChevronDownIcon } from \"@wunderui/icons\"\n\nexport function ProjectActions() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger render={<Button variant=\"plain\" />}>\n        Options\n        <ChevronDownIcon data-icon=\"inline-end\" />\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>Rename</DropdownMenuItem>\n        <DropdownMenuItem>Duplicate</DropdownMenuItem>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem variant=\"destructive\">Delete project</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}",
           "expected": "You see an Options button with a chevron. It opens a small menu with Rename, Duplicate and, after a rule, a red Delete project; a click on an entry or Escape closes it."
         },
         "apiNotes": {
@@ -23777,7 +23816,7 @@
             "description": "Styles the content as a submenu: smaller shadow and a faster open. `DropdownMenuSubContent` sets it for you."
           },
           "DropdownMenuItem.icon": {
-            "description": "A leading icon, decorative and hidden from assistive technology. Pass a Lucide icon."
+            "description": "A leading icon, decorative and hidden from assistive technology. Pass a WunderIcon."
           },
           "DropdownMenuItem.avatar": {
             "description": "A leading 24 px avatar for an entry that stands for a person or a workspace. It takes the place of the icon, and the row stays 32 px."
@@ -23799,6 +23838,16 @@
           },
           "DropdownMenuCheckboxItem.inset": {
             "description": "Indents the entry to line up with entries that have an icon."
+          },
+          "DropdownMenuRadioItem.indicator": {
+            "type": "\"check\" | \"circle\"",
+            "default": "\"check\"",
+            "description": "circle marks the picked entry with a filled indigo disc and a white check instead of the plain check, for pickers such as a model or workspace menu."
+          },
+          "DropdownMenuCheckboxItem.indicator": {
+            "type": "\"check\" | \"circle\"",
+            "default": "\"check\"",
+            "description": "circle marks a checked entry with a filled indigo disc and a white check instead of the plain check."
           },
           "DropdownMenuRadioItem.inset": {
             "description": "Indents the entry to line up with entries that have an icon."
@@ -24385,7 +24434,7 @@
               "text": "content people click into, such as a form or a list of actions"
             },
             {
-              "name": "Sheet",
+              "name": "sheet",
               "slug": "sheet",
               "text": "a detail view people open on purpose"
             }
@@ -26010,7 +26059,7 @@
             "description": "Extra classes for the label, for example `text-right` over a column of numbers."
           },
           "IconTextCell.icon": {
-            "description": "The icon before the label, drawn 20 px in the text colour. Pass a Lucide icon."
+            "description": "The icon before the label, drawn 20 px in the text colour. Pass a WunderIcon."
           },
           "IconTextCell.children": {
             "description": "The label beside the icon."
@@ -26550,6 +26599,14 @@
               "description": "Whether to loop keyboard focus back to the first item when the end of the list is reached while using the arrow keys."
             },
             {
+              "name": "overflow",
+              "type": "\"fade\"",
+              "values": [
+                "fade"
+              ],
+              "description": "`fade`: the row scrolls sideways without a scrollbar (as it does by default) and the edge that has more tabs behind it fades into transparent. A clicked or focused tab scrolls fully into view (smooth, instant with reduced motion). Ignored…"
+            },
+            {
               "name": "render",
               "type": "React.ReactElement | ComponentRenderFn<RenderFunctionProps, State>",
               "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render."
@@ -26782,7 +26839,7 @@
               "text": "several sections that people read in turn and that can be open together"
             },
             {
-              "name": "Sidebar",
+              "name": "sidebar",
               "slug": "sidebar",
               "text": "the pages of the product, where each choice is a route"
             }
@@ -26888,6 +26945,9 @@
           },
           "TabsList.shape": {
             "description": "`rounded` (the default) gives the bordered tabs 8 px corners, `pill` rounds them fully. It has no visible effect on the `line` look."
+          },
+          "TabsList.overflow": {
+            "description": "`fade` keeps a horizontal row on one line and scrolls it sideways without a scrollbar when it is wider than its container. The edge with more tabs behind it fades into transparent, and a clicked or focused tab scrolls fully into view (instantly with reduced motion). Ignored with `wrap`. Default: unset."
           },
           "TabsTrigger.count": {
             "description": "A number after the label, in an indigo pill that is shown on the active tab only. In the `line` variant an inactive tab also draws a grey underline on hover."
@@ -27953,7 +28013,7 @@
               "text": "a few different views that people switch between"
             },
             {
-              "name": "Stepper",
+              "name": "stepper",
               "slug": "stepper",
               "text": "the steps of a process that someone moves through in order"
             }
@@ -28427,10 +28487,6 @@
               "text": "BRAND_NAMES lists the 36 brands; BRANDS gives each a category and one line of text, ready for an integrations list."
             },
             {
-              "title": "Old names",
-              "text": "IntegrationMark is the same component as BrandMark, and IntegrationLogo, IntegrationName and INTEGRATION_NAMES keep working."
-            },
-            {
               "title": "Motion and reduced motion",
               "text": "Nothing is animated, so there is nothing to reduce under reduced motion."
             }
@@ -28528,7 +28584,7 @@
             "required": false,
             "parent": "EmptyState",
             "marker": 2,
-            "description": "The icon, drawn in a round 48 px well at 24 px. Pass a Lucide icon."
+            "description": "The icon, drawn in a round 48 px well at 24 px. Pass a WunderIcon."
           },
           {
             "name": "Title",
@@ -28641,7 +28697,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Button } from \"@/components/ui/button\"\nimport { EmptyState } from \"@/components/ui/empty-state\"\nimport { FileText } from \"lucide-react\"\n\nexport function NoInvoices() {\n  return (\n    <EmptyState\n      icon={<FileText />}\n      title=\"No invoices yet\"\n      description=\"Invoices appear here as soon as the first one is sent.\"\n      action={<Button>New invoice</Button>}\n    />\n  )\n}",
+          "code": "import { Button } from \"@/components/ui/button\"\nimport { EmptyState } from \"@/components/ui/empty-state\"\nimport { DocumentTextIcon } from \"@wunderui/icons\"\n\nexport function NoInvoices() {\n  return (\n    <EmptyState\n      icon={<DocumentTextIcon />}\n      title=\"No invoices yet\"\n      description=\"Invoices appear here as soon as the first one is sent.\"\n      action={<Button>New invoice</Button>}\n    />\n  )\n}",
           "expected": "You see a dashed frame with a round icon, the title No invoices yet, a line of text and a New invoice button, all centred."
         },
         "apiNotes": {
@@ -28652,7 +28708,7 @@
             "description": "Why the place is empty or what will appear here, in one or two sentences."
           },
           "EmptyState.icon": {
-            "description": "A Lucide icon, drawn in a round 48 px well above the title."
+            "description": "An icon, drawn in a round 48 px well above the title."
           },
           "EmptyState.action": {
             "description": "The node below the text: a Button, a row of buttons or a link."
@@ -29280,7 +29336,7 @@
               "text": "the path to the current page in a site"
             },
             {
-              "name": "Stepper",
+              "name": "stepper",
               "slug": "stepper",
               "text": "the steps of a flow with a fixed order"
             }
@@ -30222,7 +30278,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { FileText } from \"lucide-react\"\nimport { ItemCard } from \"@/components/ui/item-card\"\n\nexport function File() {\n  return (\n    <ItemCard\n      icon={<FileText />}\n      title=\"Q3 report.pdf\"\n      description=\"2.4 MB, shared by Nora Lindgren\"\n      meta=\"2d ago\"\n    />\n  )\n}",
+          "code": "import { DocumentTextIcon } from \"@wunderui/icons\"\nimport { ItemCard } from \"@/components/ui/item-card\"\n\nexport function File() {\n  return (\n    <ItemCard\n      icon={<DocumentTextIcon />}\n      title=\"Q3 report.pdf\"\n      description=\"2.4 MB, shared by Nora Lindgren\"\n      meta=\"2d ago\"\n    />\n  )\n}",
           "expected": "You see one bordered row with an indigo file icon, the title Q3 report.pdf over its description, and 2d ago on the right."
         },
         "apiNotes": {
@@ -30236,7 +30292,7 @@
           },
           "ItemCard.icon": {
             "type": "React.ReactNode",
-            "description": "An icon, shown in a 40 px indigo tint tile at the left. Pass a Lucide icon element; its size is set by the tile. Leave it out and the card has no tile."
+            "description": "An icon, shown in a 40 px indigo tint tile at the left. Pass a WunderIcon element; its size is set by the tile. Leave it out and the card has no tile."
           },
           "ItemCard.meta": {
             "type": "React.ReactNode",
@@ -31040,7 +31096,7 @@
               "text": "the events of a day with start and end times"
             },
             {
-              "name": "Stepper",
+              "name": "stepper",
               "slug": "stepper",
               "text": "a progress indicator that people move through, such as a checkout"
             },
@@ -31569,10 +31625,11 @@
       "exports": [
         "Segment",
         "SegmentOption",
+        "SegmentOverflow",
         "SegmentShape",
         "SegmentSize"
       ],
-      "props": "function Segment({ options, value, onValueChange, size, shape, slide, activation, wrap, className, \"aria-label\": ariaLabel, }: {\n    options: SegmentOption[];\n    value: string;\n    onValueChange: (value: string) => void;\n    size?: SegmentSize;\n    /** `pill` (default) or `rounded` for the square-cornered version. */\n    shape?: SegmentShape;\n    /**\n     * The selected option's pill slides to the next option instead of switching. It moves with `transform`\n     * only (the pill is laid out at its final size and animated from the old one), so it costs no layout, and\n     * it stays put when the user prefers reduced motion. On by default; pass `slide={false}` to switch at once.\n     */\n    slide?: boolean;\n    /**\n     * `auto` (default): the arrow keys move focus and choose the option. `manual`: the arrow keys, Home and End\n     * only move focus; Enter or Space chooses. Use it where a wrong choice has a cost (a permission, a payment).\n     */\n    activation?: \"auto\" | \"manual\";\n    /**\n     * The options wrap to a second row when the track is wider than its container (a phone) instead of running\n     * past the edge. One row looks the same as without it. Off by default.\n     */\n    wrap?: boolean;\n    className?: string;\n    /** Names the group for screen readers, e.g. \"Version\". */\n    \"aria-label\"?: string;\n}): React.JSX.Element;\ntype SegmentSize = \"xs\" | \"sm\" | \"md\" | \"lg\";\ntype SegmentShape = \"pill\" | \"rounded\";",
+      "props": "function Segment({ options, value, onValueChange, size, shape, slide, activation, wrap, overflow, className, \"aria-label\": ariaLabel, }: {\n    options: SegmentOption[];\n    value: string;\n    onValueChange: (value: string) => void;\n    size?: SegmentSize;\n    /** `pill` (default) or `rounded` for the square-cornered version. */\n    shape?: SegmentShape;\n    /**\n     * The selected option's pill slides to the next option instead of switching. It moves with `transform`\n     * only (the pill is laid out at its final size and animated from the old one), so it costs no layout, and\n     * it stays put when the user prefers reduced motion. On by default; pass `slide={false}` to switch at once.\n     */\n    slide?: boolean;\n    /**\n     * `auto` (default): the arrow keys move focus and choose the option. `manual`: the arrow keys, Home and End\n     * only move focus; Enter or Space chooses. Use it where a wrong choice has a cost (a permission, a payment).\n     */\n    activation?: \"auto\" | \"manual\";\n    /**\n     * The options wrap to a second row when the track is wider than its container (a phone) instead of running\n     * past the edge. One row looks the same as without it. Off by default.\n     */\n    wrap?: boolean;\n    /**\n     * `fade`: the options stay on one row and the track scrolls sideways when it is wider than its container, without a\n     * visible scrollbar. The overflowing edge fades into transparent; clicking or focusing a partly hidden option scrolls it\n     * fully into view (smooth, instant when the user prefers reduced motion). Wins over `wrap`. Default: unset (the track\n     * keeps its width, or wraps with `wrap`).\n     */\n    overflow?: SegmentOverflow;\n    className?: string;\n    /** Names the group for screen readers, e.g. \"Version\". */\n    \"aria-label\"?: string;\n}): React.JSX.Element;\ntype SegmentSize = \"xs\" | \"sm\" | \"md\" | \"lg\";\ntype SegmentShape = \"pill\" | \"rounded\";\ntype SegmentOverflow = \"wrap\" | \"fade\";",
       "api": [
         {
           "name": "Segment",
@@ -31610,6 +31667,15 @@
             {
               "name": "className",
               "type": "string"
+            },
+            {
+              "name": "overflow",
+              "type": "SegmentOverflow",
+              "values": [
+                "wrap",
+                "fade"
+              ],
+              "description": "`fade`: the options stay on one row and the track scrolls sideways when it is wider than its container, without a visible scrollbar. The overflowing edge fades into transparent; clicking or focusing a partly hidden option scrolls it fully…"
             },
             {
               "name": "shape",
@@ -31683,7 +31749,7 @@
             "required": false,
             "marker": 4,
             "parent": "Option",
-            "description": "An icon you pass with an option, shown before the label at 14 or 16 px. Give a Lucide icon a 1.5 stroke, and it takes its option's text colour."
+            "description": "An icon you pass with an option, shown before the label at 14 or 16 px. A WunderIcon has a 1.5 stroke and takes its option's text colour."
           }
         ]
       },
@@ -31866,7 +31932,7 @@
         },
         "apiNotes": {
           "Segment.options": {
-            "description": "The options in the order they are shown: `{ value, label, icon?, disabled? }`. `value` is a unique string, `label` any node, `icon` an element drawn before the label (a Lucide icon with `strokeWidth={1.5}`), `disabled` dims the option and removes it from the keys."
+            "description": "The options in the order they are shown: `{ value, label, icon?, disabled? }`. `value` is a unique string, `label` any node, `icon` an element drawn before the label (a WunderIcon), `disabled` dims the option and removes it from the keys."
           },
           "Segment.value": {
             "description": "The `value` of the selected option. Required: the segment is controlled. A value that matches no option leaves nothing selected and makes the first enabled option the tab stop."
@@ -31891,6 +31957,9 @@
           },
           "Segment.activation": {
             "description": "What the arrow keys, Home and End do. `auto` (default) moves focus and chooses the option at once. `manual` only moves focus; Enter or Space chooses. Mouse and touch are unaffected."
+          },
+          "Segment.overflow": {
+            "description": "`fade` keeps the options on one row and scrolls the track sideways when it is wider than its container, without a scrollbar. The overflowing edge fades into transparent, and a clicked or focused option scrolls fully into view (instantly with reduced motion). Unset (default) keeps the track's width, or wraps with `wrap`."
           }
         }
       },
@@ -33767,7 +33836,7 @@
             "required": false,
             "parent": "ToggleButton",
             "marker": 4,
-            "description": "An optional Lucide icon before the label, 16 px with a 1.5 stroke. It takes the text colour of the button, so it turns indigo with the label."
+            "description": "An optional icon before the label, 16 px with a 1.5 stroke. It takes the text colour of the button, so it turns indigo with the label."
           }
         ]
       },
@@ -34304,7 +34373,7 @@
             "required": false,
             "parent": "ToggleButton",
             "marker": 4,
-            "description": "An optional Lucide icon before the label, 16 px at a 1.5 stroke. It takes the text colour of the button, so it turns indigo with the label."
+            "description": "An optional icon before the label, 16 px at a 1.5 stroke. It takes the text colour of the button, so it turns indigo with the label."
           }
         ]
       },
@@ -40684,7 +40753,7 @@
         },
         "minimalUsage": {
           "intro": "Then use it:",
-          "code": "import { Mail } from \"lucide-react\"\nimport { Input } from \"@/components/ui/input\"\nimport { InputGroup, InputGroupAddon } from \"@/components/ui/input-group\"\nimport { Label } from \"@/components/ui/label\"\n\nexport function Email() {\n  return (\n    <div className=\"flex flex-col gap-1\">\n      <Label htmlFor=\"email\" className=\"mb-1\">\n        Work email\n      </Label>\n      <InputGroup>\n        <InputGroupAddon>\n          <Mail aria-hidden />\n        </InputGroupAddon>\n        <Input id=\"email\" type=\"email\" placeholder=\"name@company.com\" />\n      </InputGroup>\n    </div>\n  )\n}",
+          "code": "import { MailIcon } from \"@wunderui/icons\"\nimport { Input } from \"@/components/ui/input\"\nimport { InputGroup, InputGroupAddon } from \"@/components/ui/input-group\"\nimport { Label } from \"@/components/ui/label\"\n\nexport function Email() {\n  return (\n    <div className=\"flex flex-col gap-1\">\n      <Label htmlFor=\"email\" className=\"mb-1\">\n        Work email\n      </Label>\n      <InputGroup>\n        <InputGroupAddon>\n          <MailIcon aria-hidden />\n        </InputGroupAddon>\n        <Input id=\"email\" type=\"email\" placeholder=\"name@company.com\" />\n      </InputGroup>\n    </div>\n  )\n}",
           "expected": "You see the label Work email above one white field with a grey mail icon at its start and a grey placeholder. Clicking the label focuses the input, and the whole field turns indigo with a ring."
         },
         "apiNotes": {
@@ -48507,15 +48576,16 @@
         "TrendCaret",
         "TrendChipIcon"
       ],
-      "props": "function TrendChip({ value, direction, icon, sentiment, className, }: {\n    value: string;\n    /** Figma Trend Chip · Trend; `flat` is the old name for `neutral`. */\n    direction?: \"up\" | \"down\" | \"neutral\" | \"flat\";\n    /** Figma Trend Chip · Icon; the same glyph turns for `down`. Default `arrow-diagonal`: up-right for a rise, down-right for a fall. */\n    icon?: TrendChipIcon;\n    /**\n     * Figma Trend Chip · Sentiment: whether the change is good or bad. `auto` colours by direction\n     * (up green, down red); use `positive` for a fall that is good (churn, cost) or `negative` for\n     * a rise that is bad. The arrow always follows `direction`.\n     */\n    sentiment?: \"auto\" | \"positive\" | \"negative\" | \"neutral\";\n    className?: string;\n}): React.JSX.Element;\ntype TrendChipIcon = \"trending\" | \"arrow\" | \"arrow-diagonal\" | \"triangle\" | \"circle-trending\" | \"circle-diagonal\" | \"circle-arrow\";",
+      "props": "function TrendChip({ value, direction, icon, sentiment, className, }: {\n    /** The change, usually text (\"12.4%\"). Any node works too, such as rolling digits for an animated value. */\n    value: React.ReactNode;\n    /** Figma Trend Chip · Trend; `flat` is the old name for `neutral`. */\n    direction?: \"up\" | \"down\" | \"neutral\" | \"flat\";\n    /** Figma Trend Chip · Icon; the same glyph turns for `down`. Default `arrow-diagonal`: up-right for a rise, down-right for a fall. */\n    icon?: TrendChipIcon;\n    /**\n     * Figma Trend Chip · Sentiment: whether the change is good or bad. `auto` colours by direction\n     * (up green, down red); use `positive` for a fall that is good (churn, cost) or `negative` for\n     * a rise that is bad. The arrow always follows `direction`.\n     */\n    sentiment?: \"auto\" | \"positive\" | \"negative\" | \"neutral\";\n    className?: string;\n}): React.JSX.Element;\ntype TrendChipIcon = \"trending\" | \"arrow\" | \"arrow-diagonal\" | \"triangle\" | \"circle-trending\" | \"circle-diagonal\" | \"circle-arrow\";",
       "api": [
         {
           "name": "TrendChip",
           "props": [
             {
               "name": "value",
-              "type": "string",
-              "required": true
+              "type": "React.ReactNode",
+              "required": true,
+              "description": "The change, usually text (\"12.4%\"). Any node works too, such as rolling digits for an animated value."
             },
             {
               "name": "className",
@@ -50848,7 +50918,7 @@
             "required": true,
             "parent": "PasswordRequirement",
             "marker": 2,
-            "description": "A 16 px Lucide icon: a check in a circle in the success colour when the rule is met, an empty circle when it is not. It is hidden from assistive technology."
+            "description": "A 16 px icon: a check in a circle in the success colour when the rule is met, an empty circle when it is not. It is hidden from assistive technology."
           },
           {
             "name": "Label",
@@ -53635,7 +53705,7 @@
       "kind": "utility",
       "tier": "free",
       "file": "components/ui/icon-provider.tsx",
-      "description": "The Lucide glyphs the components draw themselves (chevrons, checks, close buttons, status marks, table tools …), one name per role. `IconProvider` swaps them for another set; without a provider the components render exactly these Lucide ic…"
+      "description": "The WunderIcons the components draw themselves (chevrons, checks, close buttons, status marks, table tools …), one name per role. `IconProvider` swaps them for another set; without a provider the components render exactly these icons. Icon…"
     },
     {
       "name": "DENSITY_STORAGE_KEY",
@@ -53900,7 +53970,7 @@
           "name": "icons",
           "type": "IconSet",
           "required": true,
-          "description": "The icons to use instead of Lucide, by name. Names left out keep the icon of the parent provider."
+          "description": "The icons to use instead of WunderIcons, by name. Names left out keep the icon of the parent provider."
         },
         {
           "name": "children",
@@ -54235,7 +54305,7 @@
       "kind": "hook",
       "tier": "free",
       "file": "components/ui/icon-provider.tsx",
-      "description": "The component for a built-in icon name: the one of the nearest `IconProvider`, otherwise the Lucide default.",
+      "description": "The component for a built-in icon name: the one of the nearest `IconProvider`, otherwise the WunderIcon.",
       "slug": "use-icon",
       "docs": "https://wunderui.com/hooks/use-icon",
       "signature": "useIcon(name: \"link\" | \"menu\" | \"search\" | \"table\" | \"video\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"collapse\" | \"copy\" | \"help\" | \"hide\" | \"show\" | \"reset\" | \"spinner\" | \"close\" | \"send\" | \"document\" | \"note\" | \"timer\" | \"customer\" | \"deal\" | \"invoic…): IconComponent",

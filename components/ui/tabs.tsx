@@ -103,25 +103,127 @@ const tabsListVariants = cva(
 const TABS_WRAP =
   "data-[orientation=horizontal]:h-auto data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:overflow-visible data-[variant=line]:data-[orientation=horizontal]:gap-y-0"
 
+// overflow="fade": the row keeps scrolling sideways (no scrollbar); the edge with more tabs behind it fades into
+// transparent (mask-image), and a clicked or focused tab is scrolled fully into view with the fade width as margin.
+const TABS_FADE_WIDTH = 28
+
+function tabsFadeMask(start: boolean, end: boolean) {
+  if (!start && !end) return undefined
+  const from = start ? `transparent 0, black ${TABS_FADE_WIDTH}px` : "black 0"
+  const to = end ? `black calc(100% - ${TABS_FADE_WIDTH}px), transparent 100%` : "black 100%"
+  return `linear-gradient(to right, ${from}, ${to})`
+}
+
 function TabsList({
   className,
   variant = "default",
   size = "sm",
   shape = "rounded",
   wrap = false,
+  overflow,
   children,
+  style,
+  onScroll,
+  onFocus,
+  onClick,
+  ref,
   ...props
 }: TabsPrimitive.List.Props &
   VariantProps<typeof tabsListVariants> & {
     /** A horizontal row of tabs wraps onto more rows when it is wider than its container, instead of scrolling sideways. */
     wrap?: boolean
+    /**
+     * `fade`: the row scrolls sideways without a scrollbar (as it does by default) and the edge that has more tabs behind
+     * it fades into transparent. A clicked or focused tab scrolls fully into view (smooth, instant with reduced motion).
+     * Ignored with `wrap` or `orientation="vertical"`. Default: unset.
+     */
+    overflow?: "fade"
   }) {
+  const fade = overflow === "fade" && !wrap
+  const listRef = React.useRef<HTMLDivElement | null>(null)
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+  const setRefs = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      listRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node
+    },
+    [ref]
+  )
+
+  const updateEdges = React.useCallback(() => {
+    const list = listRef.current
+    if (!list) return
+    const horizontal = list.getAttribute("data-orientation") !== "vertical"
+    const start = horizontal && list.scrollLeft > 1
+    const end = horizontal && list.scrollLeft + list.clientWidth < list.scrollWidth - 1
+    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
+  }, [])
+
+  const reveal = React.useCallback((tab: HTMLElement) => {
+    const list = listRef.current
+    if (!list || list.scrollWidth <= list.clientWidth) return
+    const left = tab.offsetLeft - TABS_FADE_WIDTH
+    const right = tab.offsetLeft + tab.offsetWidth + TABS_FADE_WIDTH - list.clientWidth
+    const target = left < list.scrollLeft ? left : right > list.scrollLeft ? right : null
+    if (target === null) return
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    list.scrollTo({ left: Math.max(0, target), behavior: reduced ? "auto" : "smooth" })
+  }, [])
+
+  React.useLayoutEffect(() => {
+    if (!fade) {
+      setEdges((e) => (e.start || e.end ? { start: false, end: false } : e))
+      return
+    }
+    const list = listRef.current
+    if (!list) return
+    updateEdges()
+    const selected = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+    if (selected && list.scrollWidth > list.clientWidth) {
+      const left = selected.offsetLeft - TABS_FADE_WIDTH
+      const right = selected.offsetLeft + selected.offsetWidth + TABS_FADE_WIDTH - list.clientWidth
+      if (left < list.scrollLeft) list.scrollLeft = Math.max(0, left)
+      else if (right > list.scrollLeft) list.scrollLeft = right
+    }
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(updateEdges) : null
+    observer?.observe(list)
+    list.querySelectorAll('[role="tab"]').forEach((tab) => observer?.observe(tab))
+    return () => observer?.disconnect()
+  }, [fade, React.Children.count(children), updateEdges])
+
+  const mask = fade ? tabsFadeMask(edges.start, edges.end) : undefined
+  const revealTab = (event: React.SyntheticEvent) => {
+    const tab = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]')
+    if (tab) reveal(tab)
+  }
+
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
       data-size={size}
       data-wrap={wrap ? "" : undefined}
+      data-fade-start={fade && edges.start ? "" : undefined}
+      data-fade-end={fade && edges.end ? "" : undefined}
+      ref={setRefs}
+      onScroll={(event) => {
+        if (fade) updateEdges()
+        ;(onScroll as React.UIEventHandler<HTMLDivElement> | undefined)?.(event)
+      }}
+      onFocus={(event) => {
+        if (fade) revealTab(event)
+        ;(onFocus as React.FocusEventHandler<HTMLDivElement> | undefined)?.(event)
+      }}
+      onClick={(event) => {
+        if (fade) revealTab(event)
+        ;(onClick as React.MouseEventHandler<HTMLDivElement> | undefined)?.(event)
+      }}
+      style={
+        mask
+          ? (state) => ({ ...(typeof style === "function" ? style(state) : style), maskImage: mask, WebkitMaskImage: mask })
+          : style
+      }
       className={cn("relative", tabsListVariants({ variant, size, shape }), wrap && TABS_WRAP, className)}
       {...props}
     >
@@ -188,9 +290,12 @@ function TabsTrigger({
       className={cn(
         "group/tab relative z-10 inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors duration-fast ease-move",
         "text-text-secondary hover:text-foreground",
-        // Focus (owner rule 31 Oct 2026): the bordered Tab Button gets the shared focus-ring (indigo border,
-        // 2 px indigo-300 ring on it); the borderless line tab draws the same 2 px ring inside.
-        "outline-none group-data-[variant=default]/tabs-list:focus-ring group-data-[variant=line]/tabs-list:focus-visible:outline-2 group-data-[variant=line]/tabs-list:focus-visible:outline-solid group-data-[variant=line]/tabs-list:focus-visible:-outline-offset-2 group-data-[variant=line]/tabs-list:focus-visible:outline-(color:--indigo-300)",
+        // Focus (owner rules 31 Oct and 29 Nov 2026): the bordered Tab Button gets the shared focus-ring (indigo border,
+        // 2 px indigo-300 ring on it). The line tab has no ring: focus shows in the text colour and the underline, as
+        // on hover. An inactive tab turns foreground over a grey line; the active one keeps its indigo line and its
+        // label turns foreground.
+        "outline-none group-data-[variant=default]/tabs-list:focus-ring",
+        "group-data-[variant=line]/tabs-list:focus-visible:text-foreground group-data-[variant=line]/tabs-list:data-active:focus-visible:text-foreground",
         "disabled:pointer-events-none disabled:text-text-tertiary aria-disabled:pointer-events-none aria-disabled:text-text-tertiary",
         "group-data-[orientation=horizontal]/tabs-list:h-full group-data-[orientation=horizontal]/tabs-list:group-data-[wrap]/tabs-list:h-(--tab-h) group-data-[orientation=vertical]/tabs-list:h-(--tab-h) group-data-[orientation=vertical]/tabs-list:w-full group-data-[orientation=vertical]/tabs-list:justify-start",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -210,8 +315,10 @@ function TabsTrigger({
         // The underline belongs to the tab: the grey baseline (or rail) never moves or changes size, and switching
         // tabs only swaps which tab shows its indigo 2 px line. No gliding indicator.
         "group-data-[variant=line]/tabs-list:after:pointer-events-none group-data-[variant=line]/tabs-list:after:absolute group-data-[variant=line]/tabs-list:after:bg-primary group-data-[variant=line]/tabs-list:after:opacity-0 group-data-[variant=line]/tabs-list:after:transition-opacity group-data-[variant=line]/tabs-list:after:duration-fast group-data-[variant=line]/tabs-list:after:ease-entrance motion-reduce:group-data-[variant=line]/tabs-list:after:transition-none group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
-        // Line variant: an inactive tab shows a grey underline on hover (Tab Item), the active one keeps the indigo one.
+        // Line variant: an inactive tab shows a grey underline on hover and on keyboard focus (Tab Item), the active one
+        // keeps the indigo one.
         "group-data-[variant=line]/tabs-list:not-data-active:hover:after:bg-border-control group-data-[variant=line]/tabs-list:not-data-active:hover:after:opacity-100",
+        "group-data-[variant=line]/tabs-list:not-data-active:focus-visible:after:bg-border-control group-data-[variant=line]/tabs-list:not-data-active:focus-visible:after:opacity-100",
         "group-data-[orientation=horizontal]/tabs-list:group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[orientation=horizontal]/tabs-list:group-data-[variant=line]/tabs-list:after:bottom-0 group-data-[orientation=horizontal]/tabs-list:group-data-[variant=line]/tabs-list:after:h-0.5",
         "group-data-[orientation=vertical]/tabs-list:group-data-[variant=line]/tabs-list:after:inset-y-0 group-data-[orientation=vertical]/tabs-list:group-data-[variant=line]/tabs-list:after:-left-px group-data-[orientation=vertical]/tabs-list:group-data-[variant=line]/tabs-list:after:w-0.5",
         className

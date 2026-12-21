@@ -1,27 +1,40 @@
 import * as React from "react"
-import { ArrowBigUp, ArrowDown, ArrowLeft, ArrowRight, ArrowRightToLine, ArrowUp, ChevronUp, CommandIcon, CornerDownLeft, Delete, Option, type LucideIcon } from "lucide-react"
+import {
+  ArrowBlockUpIcon,
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowRightToLineIcon,
+  ArrowTurnDownLeftIcon,
+  ArrowUpIcon,
+  BackspaceIcon,
+  ChevronUpIcon,
+  CommandIcon,
+  OptionIcon,
+  type WunderIcon,
+} from "@wunderui/icons"
 import { cn } from "@/lib/utils"
 
 export type KbdTone = "default" | "inverse"
 
 /**
  * Symbol keys (⌘ ⇧ ⌥ ⌃ arrows, enter, backspace, tab) are missing from the mono and Inter fonts, so the browser takes them from a
- * symbol font whose glyphs sit above or below the baseline: crooked in the cap at 100 % zoom. Kbd draws them as Lucide icons, which
+ * symbol font whose glyphs sit above or below the baseline: crooked in the cap at 100 % zoom. Kbd draws them as icons, which
  * are centred by construction (the glyph stays for screen readers and text matching).
  */
-const KEY_ICONS: Record<string, LucideIcon> = {
+const KEY_ICONS: Record<string, WunderIcon> = {
   "⌘": CommandIcon,
-  "⇧": ArrowBigUp,
-  "⌥": Option,
-  "⌃": ChevronUp,
-  "↑": ArrowUp,
-  "↓": ArrowDown,
-  "←": ArrowLeft,
-  "→": ArrowRight,
-  "↵": CornerDownLeft,
-  "⏎": CornerDownLeft,
-  "⌫": Delete,
-  "⇥": ArrowRightToLine,
+  "⇧": ArrowBlockUpIcon,
+  "⌥": OptionIcon,
+  "⌃": ChevronUpIcon,
+  "↑": ArrowUpIcon,
+  "↓": ArrowDownIcon,
+  "←": ArrowLeftIcon,
+  "→": ArrowRightIcon,
+  "↵": ArrowTurnDownLeftIcon,
+  "⏎": ArrowTurnDownLeftIcon,
+  "⌫": BackspaceIcon,
+  "⇥": ArrowRightToLineIcon,
 }
 const KEY_PATTERN = new RegExp(`([${Object.keys(KEY_ICONS).join("")}])`)
 

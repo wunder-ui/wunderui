@@ -18,6 +18,7 @@ Check these while building, not afterwards. Each line is a rule, its WunderUI fo
 - **Punctuation:** real ellipsis (…), real quotes (“ ” or „ “ in German), en dash for ranges (10–20).
 
 ## Icons
+- **WunderIcons first:** icons come from `@wunderui/icons` (`BellIcon`, `SearchIcon`, `GearIcon`), the set every WunderUI component draws with. Names are on wundericons.com. If the project already uses Lucide, Solar or another set, keep that set on the whole surface.
 - **One stroke per surface,** matched to the text beside it: 1.5 next to regular text, 2 next to semibold labels. Never mix icon sets on one surface.
 - **One SVG, states by colour:** icons use `currentColor`; hover, selected and disabled come from the text colour and opacity, not from separate assets. Outline is the default; a filled variant marks the active item only.
 - **Swaps crossfade** (copy → check, moon ↔ sun): motion rule M18.
@@ -49,7 +50,7 @@ Owner decisions stay: the soft glow on radial charts and the sky behind the page
 - Negative tracking on small text, italics for emphasis → normal tracking; colour or weight for emphasis.
 
 **Icons**
-- Emoji as icons, in labels, counts (`18 👤`) or status; ✨ on anything AI → one Lucide icon (1.5 stroke, the text role colour) or nothing.
+- Emoji as icons, in labels, counts (`18 👤`) or status; ✨ on anything AI → one WunderIcons icon (1.5 stroke, the text role colour) or nothing.
 - Icon boxes of different widths down one list → one icon box width per list so the labels share an edge.
 
 **Copy**

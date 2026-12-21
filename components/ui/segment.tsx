@@ -63,6 +63,22 @@ const SEGMENT_WRAP: Record<SegmentSize, { track: string; pill: string }> = {
   lg: { track: "flex-wrap h-auto py-1", pill: "rounded-[calc(var(--control-lg)/2)]" },
 }
 
+/** What happens when the options are wider than the container: `wrap` is the `wrap` prop; `fade` keeps one row and scrolls it. */
+type SegmentOverflow = "wrap" | "fade"
+
+// overflow="fade": one row that scrolls sideways without a visible scrollbar. The edge that has more options behind it
+// fades out to transparent (mask-image) over FADE_WIDTH; an option that is clicked or focused is scrolled
+// fully into view with the fade width as margin, so it never ends up under the fade.
+const FADE_WIDTH = 28
+const FADE_TRACK = "max-w-full flex-nowrap overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+
+function fadeMask(start: boolean, end: boolean) {
+  if (!start && !end) return undefined
+  const from = start ? `transparent 0, black ${FADE_WIDTH}px` : "black 0"
+  const to = end ? `black calc(100% - ${FADE_WIDTH}px), transparent 100%` : "black 100%"
+  return `linear-gradient(to right, ${from}, ${to})`
+}
+
 const SEGMENT_SIZE: Record<SegmentSize, { track: string; option: string; rounded: string }> = {
   // icon to label follows the icon size: 14 px (xs, sm) -> 6, 16 px (md, lg) -> 8
   // concentric option radius for shape="rounded": 8 px track - 2 px padding = 6 px (xs, sm), 8 - 4 = 4 px (md, lg)
@@ -81,6 +97,7 @@ function Segment({
   slide = true,
   activation = "auto",
   wrap = false,
+  overflow,
   className,
   "aria-label": ariaLabel,
 }: {
@@ -106,6 +123,13 @@ function Segment({
    * past the edge. One row looks the same as without it. Off by default.
    */
   wrap?: boolean
+  /**
+   * `fade`: the options stay on one row and the track scrolls sideways when it is wider than its container, without a
+   * visible scrollbar. The overflowing edge fades into transparent; clicking or focusing a partly hidden option scrolls it
+   * fully into view (smooth, instant when the user prefers reduced motion). Wins over `wrap`. Default: unset (the track
+   * keeps its width, or wraps with `wrap`).
+   */
+  overflow?: SegmentOverflow
   className?: string
   /** Names the group for screen readers, e.g. "Version". */
   "aria-label"?: string
@@ -124,6 +148,44 @@ function Segment({
   // False until the pill has been placed: before that the selected option paints its own background,
   // so the server HTML and the first paint never show a track without a selection.
   const [placed, setPlaced] = React.useState(false)
+  const fade = overflow === "fade"
+  const [edges, setEdges] = React.useState({ start: false, end: false })
+
+  const updateEdges = React.useCallback(() => {
+    const track = trackRef.current
+    if (!track) return
+    const start = track.scrollLeft > 1
+    const end = track.scrollLeft + track.clientWidth < track.scrollWidth - 1
+    setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
+  }, [])
+
+  /** Scrolls one option fully into view, with the fade width as margin. */
+  const reveal = React.useCallback((option: HTMLElement, instant = false) => {
+    const track = trackRef.current
+    if (!track || track.scrollWidth <= track.clientWidth) return
+    const left = option.offsetLeft - FADE_WIDTH
+    const right = option.offsetLeft + option.offsetWidth + FADE_WIDTH - track.clientWidth
+    const target = left < track.scrollLeft ? left : right > track.scrollLeft ? right : null
+    if (target === null) return
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    track.scrollTo({ left: Math.max(0, target), behavior: instant || reduced ? "auto" : "smooth" })
+  }, [])
+
+  useIsomorphicLayoutEffect(() => {
+    if (!fade) {
+      setEdges((e) => (e.start || e.end ? { start: false, end: false } : e))
+      return
+    }
+    const track = trackRef.current
+    if (!track) return
+    updateEdges()
+    const selected = track.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+    if (selected) reveal(selected, true)
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(updateEdges) : null
+    observer?.observe(track)
+    track.querySelectorAll('[role="tab"]').forEach((tab) => observer?.observe(tab))
+    return () => observer?.disconnect()
+  }, [fade, options.length, updateEdges, reveal])
 
   useIsomorphicLayoutEffect(() => {
     if (!slide) return
@@ -146,7 +208,7 @@ function Segment({
       if (running.length > 0 && from) {
         const box = pill.getBoundingClientRect()
         const trackBox = track.getBoundingClientRect()
-        from = { left: box.left - trackBox.left - track.clientLeft, top: box.top - trackBox.top - track.clientTop, width: box.width }
+        from = { left: box.left - trackBox.left - track.clientLeft + track.scrollLeft, top: box.top - trackBox.top - track.clientTop + track.scrollTop, width: box.width }
         running.forEach((animation) => animation.cancel())
       }
       pill.style.opacity = "1"
@@ -212,12 +274,18 @@ function Segment({
       data-size={size}
       data-shape={shape}
       onKeyDown={onKeyDown}
+      data-fade-start={fade && edges.start ? "" : undefined}
+      data-fade-end={fade && edges.end ? "" : undefined}
+      onScroll={fade ? updateEdges : undefined}
+      onFocus={fade ? (event) => { const tab = (event.target as HTMLElement).closest<HTMLElement>("[role=tab]"); if (tab) reveal(tab) } : undefined}
+      style={fade ? { maskImage: fadeMask(edges.start, edges.end), WebkitMaskImage: fadeMask(edges.start, edges.end) } : undefined}
       ref={trackRef}
       className={cn(
         "relative inline-flex w-fit items-center bg-muted",
         r.track,
         s.track,
-        wrap && ["max-w-full", SEGMENT_WRAP[size].track, shape === "pill" && SEGMENT_WRAP[size].pill],
+        fade && FADE_TRACK,
+        !fade && wrap && ["max-w-full", SEGMENT_WRAP[size].track, shape === "pill" && SEGMENT_WRAP[size].pill],
         className
       )}
     >
@@ -243,7 +311,10 @@ function Segment({
             aria-selected={active}
             tabIndex={option.value === tabStop ? 0 : -1}
             disabled={option.disabled}
-            onClick={() => onValueChange(option.value)}
+            onClick={(event) => {
+              onValueChange(option.value)
+              if (fade) reveal(event.currentTarget)
+            }}
             className={cn(
               "relative inline-flex items-center font-medium transition-colors duration-fast ease-entrance outline-none focus-ring disabled:pointer-events-none disabled:opacity-40",
               r.option,
@@ -252,7 +323,7 @@ function Segment({
               SEGMENT_BADGE[size],
               // the counter changes its fill with the 250 ms slide of the pill, not ahead of it
               "[&>[data-slot=badge-counter]]:transition-colors [&>[data-slot=badge-counter]]:duration-base [&>[data-slot=badge-counter]]:ease-move",
-              wrap && "shrink-0 whitespace-nowrap",
+              (fade || wrap) && "shrink-0 whitespace-nowrap",
               active
                 ? slide && placed
                   ? "text-foreground active:bg-bg-subtle"
@@ -270,4 +341,4 @@ function Segment({
 }
 
 export { Segment }
-export type { SegmentOption, SegmentShape, SegmentSize }
+export type { SegmentOption, SegmentOverflow, SegmentShape, SegmentSize }

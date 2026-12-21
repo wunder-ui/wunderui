@@ -299,7 +299,7 @@
         "Badge"
       ],
       "source": "components/ui/badge.tsx",
-      "note": "Filter, Choice, Multi-select, Applied, Dropdown, Suggestion, Overflow × Selected × State. React: pending; Dropdown chips map to FilterMenu."
+      "note": "Filter, Choice, Multi-select, Applied, Dropdown, Suggestion, Overflow × Selected × State. React: pending; Dropdown chips map to filter menu."
     },
     {
       "page": "Badge",
@@ -759,7 +759,8 @@
       "source": "components/ui/dropdown-menu.tsx",
       "props": {
         "Kind": "Checkbox → DropdownMenuCheckboxItem, Radio → DropdownMenuRadioItem, Option / Two-line option → RadioItem with check; Selected entity, Preference switch React: pending",
-        "Value": "checked (Mixed: indeterminate)"
+        "Value": "checked (Mixed: indeterminate)",
+        "Indicator": "indicator (check | circle) on DropdownMenuRadioItem / DropdownMenuCheckboxItem; Circle for Kind=Option (4529:153007, 4529:153011, 4529:153015) and Two-line option (4536:218607, 4536:218619, 4536:218631)"
       }
     },
     {
@@ -789,7 +790,7 @@
       ],
       "source": "components/ui/dropdown-menu.tsx",
       "props": {
-        "Type": "Dropdown, Grouped, With submenu (DropdownMenuSub), Selection menu, Context menu (→ ContextMenu), Empty, Loading → DropdownMenu compositions; Account menu, Workspace switcher, Model menu, Creatable, Multi select (apply), Combobox results, Select options, Error, No results React: pending"
+        "Type": "Dropdown, Grouped, With submenu (DropdownMenuSub), Selection menu, Context menu (→ context menu), Empty, Loading → DropdownMenu compositions; Account menu, Workspace switcher, Model menu, Creatable, Multi select (apply), Combobox results, Select options, Error, No results React: pending"
       },
       "note": "Replaces Dropdown Menu 1121:110463 (Container · Legacy dropdown)."
     },
@@ -984,7 +985,7 @@
         "Size": "size",
         "Wrap": "wrap (False default / True: options wrap to a second row, 358 wide)"
       },
-      "note": "Size xs (option 28 / control 32, added Sep 27 2026) = React size=\"xs\" — used by ChartCard periods and all chart filter rows."
+      "note": "Size xs (option 28 / control 32, added Sep 27 2026) = React size=\"xs\" — used by chart card periods and all chart filter rows."
     },
     {
       "page": "Tab Bar",

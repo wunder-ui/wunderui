@@ -275,9 +275,12 @@ const leaks = []
 const paidRe = new RegExp(`\\b(${[...paidNames].map(escapeRe).join("|")})\\b`, "g")
 const codeHits = (code) => [...new Set([...stripComments(code).matchAll(paidRe)].map((m) => m[1]))]
 const PROSE = new Set(["title", "description", "group", "category", "page", "set", "note", "name", "docs", "available", "more"])
+// titles of free components that contain a paid name ("Number Stepper" is free, "Stepper" is not)
+const freeTitles = readJson(join(pkgDir, "design.json")).components.map((c) => c.title).filter((t) => codeHits(t).length)
+const titlesRe = freeTitles.length ? new RegExp(`\\b(?:${freeTitles.map(escapeRe).join("|")})\\b`, "g") : null
 function jsonHits(node, key, out) {
   if (typeof node === "string") {
-    if (!PROSE.has(key)) for (const n of codeHits(node)) out.add(n)
+    if (!PROSE.has(key)) for (const n of codeHits(titlesRe ? node.replace(titlesRe, "") : node)) out.add(n)
   } else if (Array.isArray(node)) {
     for (const v of node) if (typeof v === "string" && ["exports", "components", "uses"].includes(key)) { if (paidNames.has(v)) out.add(v) } else jsonHits(v, key, out)
   } else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) jsonHits(v, k, out)

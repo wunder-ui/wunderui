@@ -113,7 +113,8 @@ function FilterChip({
           type="button"
           aria-label={removeLabel ?? "Remove"}
           onClick={onRemove}
-          className="me-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full outline-none transition-colors duration-fast ease-entrance hover:bg-current/15 focus-ring"
+          // 24 px target, the hover circle stays 20 px
+          className="relative isolate -my-0.5 -ms-0.5 me-0.5 inline-flex size-6 cursor-pointer items-center justify-center rounded-full outline-none before:absolute before:inset-0.5 before:-z-10 before:rounded-full before:transition-colors before:duration-fast before:ease-entrance before:content-[''] hover:before:bg-current/15 focus-ring"
         >
           <Icon name="close" aria-hidden className="size-3.5" />
         </button>

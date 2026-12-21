@@ -12,8 +12,7 @@ type TrendChipIcon =
   | "circle-arrow"
 
 /**
- * The filled caret from the Figma icon set (Icons_Arrows · sort). Lucide has no
- * filled triangle, so these are the Figma vectors: the chip's 4 × 3 caret in its
+ * The filled caret from the Figma component, so these are the Figma vectors: the chip's 4 × 3 caret in its
  * 16 px box, and Number Value's 8 × 6 caret in a 14 px box (`large`).
  */
 function TrendCaret({ down, large, className }: { down?: boolean; large?: boolean; className?: string }) {
@@ -36,7 +35,7 @@ function TrendCaret({ down, large, className }: { down?: boolean; large?: boolea
 }
 
 /* The three circled glyphs are the Figma vectors (14 px box, 1 px stroke);
-   lucide only has the plain circled arrow, and that one is drawn heavier. */
+   an icon of the set would draw heavier at this size. */
 const CIRCLE = "M12.25 7C12.25 4.10051 9.8995 1.75 7.00001 1.75C4.10051 1.75 1.75001 4.10051 1.75001 7C1.75001 9.8995 4.10051 12.25 7.00001 12.25C9.8995 12.25 12.25 9.8995 12.25 7Z"
 const CIRCLE_GLYPH: Record<"circle-trending" | "circle-diagonal" | "circle-arrow", string> = {
   "circle-trending": "M9.62499 5.5418L7.17499 7.9918L6.24166 6.5918L4.37499 8.45847M9.62499 6.70847V5.5418H8.45832",
@@ -91,7 +90,8 @@ function TrendChip({
   sentiment = "auto",
   className,
 }: {
-  value: string
+  /** The change, usually text ("12.4%"). Any node works too, such as rolling digits for an animated value. */
+  value: React.ReactNode
   /** Figma Trend Chip · Trend; `flat` is the old name for `neutral`. */
   direction?: "up" | "down" | "neutral" | "flat"
   /** Figma Trend Chip · Icon; the same glyph turns for `down`. Default `arrow-diagonal`: up-right for a rise, down-right for a fall. */
@@ -126,7 +126,12 @@ function TrendChip({
       )}
     >
       {flat ? <Icon name="minus" className="size-3 shrink-0" /> : <TrendGlyph icon={icon} down={down} />}
-      <span className="optical-center">{value}</span>
+      {/* text sits on the cap height; a node (rolling digits) brings its own box and is centred as a whole */}
+      {typeof value === "string" || typeof value === "number" ? (
+        <span className="optical-center">{value}</span>
+      ) : (
+        <span className="inline-flex items-center">{value}</span>
+      )}
     </span>
   )
 }

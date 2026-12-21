@@ -16,9 +16,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -27,16 +27,19 @@
       "group": "Core Elements",
       "description": "A user or entity's profile image with a text fallback.",
       "files": [
+        "components/blocks/avatar-parts.tsx",
         "components/ui/avatar.tsx",
         "components/ui/tooltip.tsx",
         "lib/utils.ts",
         "lib/optical-center.tsx",
-        "components/ui/icon-provider.tsx"
+        "components/ui/icon-provider.tsx",
+        "components/ui/icon-button.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "class-variance-authority",
+        "cn"
       ]
     },
     {
@@ -45,6 +48,7 @@
       "group": "Core Elements",
       "description": "A stack of overlapping avatars, with an optional overflow count.",
       "files": [
+        "components/blocks/avatar-group-parts.tsx",
         "components/ui/avatar.tsx",
         "components/ui/tooltip.tsx",
         "lib/utils.ts",
@@ -53,8 +57,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -63,16 +67,17 @@
       "group": "Core Elements",
       "description": "A small status or category label in 12 colors and 6 styles.",
       "files": [
-        "components/ui/badge.tsx",
-        "lib/optical-center.tsx",
+        "components/ui/badge-chip.tsx",
         "lib/utils.ts",
-        "components/ui/icon-provider.tsx"
+        "components/ui/icon-provider.tsx",
+        "components/ui/badge.tsx",
+        "lib/optical-center.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -86,8 +91,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -102,9 +107,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -119,9 +124,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -139,9 +144,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -156,9 +161,9 @@
         "lib/utils.ts"
       ],
       "dependencies": [
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -179,9 +184,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -196,8 +201,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -220,6 +225,7 @@
       "group": "Core Elements",
       "description": "A single-line text field with sm/default/lg sizes, an optional label, helper or error text, leading and trailing content, and a password reveal button.",
       "files": [
+        "components/blocks/input-parts.tsx",
         "components/ui/input.tsx",
         "components/ui/tooltip.tsx",
         "lib/utils.ts",
@@ -229,9 +235,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -252,9 +258,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -263,11 +269,14 @@
       "group": "Core Elements",
       "description": "A horizontal bar showing completion of a task.",
       "files": [
+        "components/blocks/commerce.tsx",
         "components/ui/progress.tsx",
-        "lib/utils.ts"
+        "lib/utils.ts",
+        "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "cn"
       ]
     },
@@ -287,9 +296,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -312,9 +321,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -388,9 +397,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -408,9 +417,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -428,9 +437,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -446,9 +455,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -478,9 +487,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -503,12 +512,13 @@
       "group": "Core Elements",
       "description": "Displays a keyboard key or shortcut, e.g. inside a search input.",
       "files": [
+        "components/blocks/kbd-parts.tsx",
         "components/ui/kbd.tsx",
         "lib/utils.ts"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -522,8 +532,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -553,8 +563,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -605,17 +615,19 @@
       "group": "Core Elements",
       "description": "Switches between related views in the same context.",
       "files": [
-        "components/ui/tabs.tsx",
+        "components/blocks/tabs-parts.tsx",
         "components/ui/badge.tsx",
         "lib/optical-center.tsx",
         "lib/utils.ts",
-        "components/ui/icon-provider.tsx"
+        "components/ui/icon-provider.tsx",
+        "lib/roving-tabs.ts",
+        "components/ui/tabs.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -659,9 +671,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -703,8 +715,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -739,6 +751,7 @@
       "group": "Core Elements",
       "description": "A generic row card: icon, title, description, meta, action.",
       "files": [
+        "components/blocks/item-card-parts.tsx",
         "components/wunderui/item-card.tsx",
         "components/ui/icon-button.tsx",
         "lib/utils.ts",
@@ -747,9 +760,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -775,9 +788,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -812,15 +825,17 @@
       "group": "Forms",
       "description": "A styled select: a full-width field trigger, or a compact inline trigger that sits within a sentence, with a popup list.",
       "files": [
+        "components/ui/native-select.tsx",
         "components/ui/select.tsx",
         "lib/select-items.ts",
         "lib/utils.ts",
-        "components/ui/icon-provider.tsx"
+        "components/ui/icon-provider.tsx",
+        "components/ui/inline-select.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -835,8 +850,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -851,8 +866,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -868,9 +883,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -884,8 +899,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -907,8 +922,8 @@
         "@tiptap/extension-placeholder",
         "@tiptap/react",
         "@tiptap/starter-kit",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -928,9 +943,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -959,9 +974,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -990,9 +1005,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1021,9 +1036,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1052,9 +1067,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1063,18 +1078,20 @@
       "group": "Forms",
       "description": "A list row pairing a leading icon/avatar and label/description with a trailing radio, checkbox, or switch.",
       "files": [
-        "components/wunderui/selector-item.tsx",
-        "components/ui/radio-group.tsx",
-        "lib/utils.ts",
+        "components/blocks/selector-item-parts.tsx",
         "components/ui/badge.tsx",
         "lib/optical-center.tsx",
-        "components/ui/icon-provider.tsx"
+        "lib/utils.ts",
+        "components/ui/icon-provider.tsx",
+        "components/ui/checkbox.tsx",
+        "components/ui/radio-group.tsx",
+        "components/wunderui/selector-item.tsx"
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1138,6 +1155,7 @@
       "group": "Forms",
       "description": "Groups an input with leading/trailing addons — icons, buttons, or text.",
       "files": [
+        "components/blocks/input-group-parts.tsx",
         "components/ui/input-group.tsx",
         "components/ui/button.tsx",
         "lib/utils.ts",
@@ -1145,9 +1163,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1162,8 +1180,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1172,6 +1190,7 @@
       "group": "Forms",
       "description": "A segmented input for one-time passwords and verification codes.",
       "files": [
+        "components/blocks/otp-field-parts.tsx",
         "components/ui/otp-field.tsx",
         "lib/utils.ts"
       ],
@@ -1192,8 +1211,8 @@
       ],
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1225,9 +1244,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1248,9 +1267,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1259,13 +1278,14 @@
       "group": "Core Elements",
       "description": "An inline banner in 5 colors and 2 sizes, with an optional close button and action.",
       "files": [
+        "components/blocks/alert-parts.tsx",
         "components/ui/alert.tsx",
         "lib/utils.ts",
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1293,8 +1313,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1303,13 +1323,18 @@
       "group": "Core Elements",
       "description": "An interactive star rating input.",
       "files": [
+        "components/blocks/rating-parts.tsx",
         "components/wunderui/rating.tsx",
         "lib/utils.ts",
-        "components/ui/icon-provider.tsx"
+        "components/ui/icon-provider.tsx",
+        "components/ui/avatar.tsx",
+        "components/ui/tooltip.tsx",
+        "lib/optical-center.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@base-ui/react",
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1323,8 +1348,8 @@
         "components/ui/icon-provider.tsx"
       ],
       "dependencies": [
-        "cn",
-        "lucide-react"
+        "@wunderui/icons",
+        "cn"
       ]
     },
     {
@@ -1389,9 +1414,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1422,9 +1447,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1455,9 +1480,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1488,9 +1513,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1521,9 +1546,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1554,9 +1579,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1587,9 +1612,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1620,9 +1645,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1643,9 +1668,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     },
     {
@@ -1666,9 +1691,9 @@
       ],
       "dependencies": [
         "@base-ui/react",
+        "@wunderui/icons",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ]
     }
   ]

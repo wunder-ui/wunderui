@@ -153,7 +153,8 @@ type CalendarHeaderProps = {
 function CalendarDay({
   size = "md",
   selection = "none",
-  today,
+  // kept in the API (and off the DOM), no longer drawn: the day grid has no today ring (owner, Nov 28 2026)
+  today: _today,
   outside,
   unavailable,
   marked,
@@ -175,20 +176,16 @@ function CalendarDay({
         selection === "start" && "rounded-s-full rounded-e-none",
         selection === "end" && "rounded-e-full rounded-s-none",
         (selection === "middle" || selection === "preview") && "rounded-none",
-        outside && !filled && !band && "text-text-tertiary hover:bg-bg-page active:bg-bg-subtle",
-        !outside && !filled && !band && "text-foreground hover:bg-bg-page active:bg-bg-subtle",
+        // two states only (owner, Nov 28 2026): hover is the indigo tint, the picked day the solid primary; no rings
+        outside && !filled && !band && "text-text-tertiary hover:bg-tint-indigo hover:text-tint-text-indigo active:bg-tint-indigo",
+        !outside && !filled && !band && "text-foreground hover:bg-tint-indigo hover:text-tint-text-indigo active:bg-tint-indigo",
         filled && "bg-primary text-primary-foreground hover:bg-(--brand-700) active:bg-(--brand-800) focus-visible:outline-neutral-white",
         band && "bg-tint-indigo text-tint-text-indigo hover:bg-tint-indigo active:bg-tint-indigo",
-        selection === "preview" && "bg-bg-subtle text-foreground",
-        today && !filled && !band && "border border-primary",
-        today &&
-          filled &&
-          "after:absolute after:inset-[3px] after:rounded-full after:border after:border-primary-foreground after:content-['']",
-        today && band && "rounded-md border border-tint-text-indigo",
+        selection === "preview" && "bg-tint-indigo text-tint-text-indigo",
         unavailable && !outside && "cursor-not-allowed opacity-40 hover:bg-transparent active:bg-transparent",
         unavailable && outside && "cursor-not-allowed hover:bg-transparent active:bg-transparent",
-        interaction === "hover" && !filled && !band && "bg-bg-page",
-        interaction === "pressed" && !filled && !band && "bg-bg-subtle",
+        interaction === "hover" && !filled && !band && "bg-tint-indigo text-tint-text-indigo",
+        interaction === "pressed" && !filled && !band && "bg-tint-indigo text-tint-text-indigo",
         interaction === "focus" &&
           (filled
             ? "outline-2 -outline-offset-2 outline-solid outline-neutral-white"
@@ -719,7 +716,17 @@ function Calendar({
               const isBlocked = isDisabled(day)
               const isTabStop = isSameDay(day, activeDay)
               const marked = isMarked(day)
-              const selection = daySelection(day)
+              // Days of the neighbouring months stay plain grey: no selection, band or preview on them (owner, Nov 22 2026).
+              const selection = outside ? "none" : daySelection(day)
+              // a range band runs without gaps; only two picked days side by side (a two-day range) keep 2 px between
+              // them, 1 px cut from each (owner, Nov 28 2026)
+              const sideOf = (d: Date | undefined) => (!d || d.getMonth() !== visibleMonth.getMonth() ? "none" : daySelection(d))
+              const pickedGap =
+                selection === "start" && sideOf(week[weekday + 1]) === "end"
+                  ? "[clip-path:inset(0_1px_0_0)]"
+                  : selection === "end" && sideOf(week[weekday - 1]) === "start"
+                    ? "[clip-path:inset(0_0_0_1px)]"
+                    : undefined
               const unavailable = status !== "ready" || isBlocked
               const showTooltip = !!disabledReason && isBlocked
               const isHoverDay = isSameDay(day, hoverDay)
@@ -734,6 +741,7 @@ function Calendar({
                   unavailable={unavailable}
                   marked={marked}
                   interaction={isHoverDay ? "hover" : "rest"}
+                  className={pickedGap}
                   tabIndex={isTabStop ? 0 : -1}
                   data-tab-stop={isTabStop ? "" : undefined}
                   onClick={() => handleDayClick(day)}
@@ -756,7 +764,7 @@ function Calendar({
                 <div
                   key={weekday}
                   role="gridcell"
-                  aria-selected={isSelected}
+                  aria-selected={isSelected && !outside}
                   className={cn("relative flex items-center justify-center", cellSize)}
                 >
                   {showTooltip ? (

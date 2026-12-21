@@ -51,7 +51,7 @@ type IconTileProps = Omit<React.ComponentProps<"span">, "children"> & {
   label?: string
 }
 
-/** An element type rather than an element: a function component or a forwardRef / memo object such as a Lucide icon. */
+/** An element type rather than an element: a function component or a forwardRef / memo object such as a WunderIcon. */
 function isComponent(icon: unknown): icon is React.ElementType {
   if (typeof icon === "function") return true
   return typeof icon === "object" && icon !== null && !React.isValidElement(icon) && "$$typeof" in icon
@@ -75,9 +75,10 @@ function IconTile({ icon, tone = "neutral", size = 32, shape = "square", label, 
       aria-hidden={label ? undefined : true}
       className={cn(
         "inline-flex shrink-0 items-center justify-center",
-        // the icon keeps a 1.5 px line at every tile size (a 24 px Lucide icon drawn at 14-20 px would thin to ~1 px),
-        // the same crisp stroke as the sidebar icons (owner, Nov 20 2026)
-        "[&_svg]:[stroke-width:1.5] [&_svg_*]:[vector-effect:non-scaling-stroke]",
+        // the icon keeps a 1.5 px line at every tile size (a 24 px icon drawn at 14-20 px would thin to ~1 px),
+        // the same crisp stroke as the sidebar icons (owner, Nov 20 2026). The width is set on the shapes too: icon sets
+        // that write a pre-scaled stroke-width onto each path (Hugeicons with absoluteStrokeWidth) drew 2.57 px at 14 px
+        "[&_svg]:[stroke-width:1.5] [&_svg_*]:[stroke-width:1.5] [&_svg_*]:[vector-effect:non-scaling-stroke]",
         s.tile,
         s.icon, shape === "circle" ? "rounded-full" : s.square, TONE[tone] ?? TONE.neutral, className)}
       {...props}

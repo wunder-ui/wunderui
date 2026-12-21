@@ -133,17 +133,17 @@ function CheckboxControl({
         className={cn(
           "grid place-content-center text-current opacity-0 transition-opacity ease-entrance duration-fast data-checked:opacity-100 data-indeterminate:opacity-100 [&>svg]:size-3.5 [&>svg:last-child]:hidden data-indeterminate:[&>svg:first-child]:hidden data-indeterminate:[&>svg:last-child]:block",
           // The box fills instantly (see Root's data-checked:bg-primary above);
-          // the check stroke draws in after via stroke-dashoffset. 23 is
-          // lucide's CheckIcon path length (getTotalLength()), rounded up by 1
+          // the check stroke draws in after via stroke-dashoffset. 26 is the
+          // length of the check's path (getTotalLength()), rounded up
           // so the draw never over/under-shoots. Uncheck reverses fast with no
           // draw — transitioning offset (not toggling display) is what lets a
-          // mid-draw uncheck reverse cleanly instead of jumping. The offset is
-          // negative because lucide's path starts at the top-right end: the
-          // tick draws from its short stroke up to the long one, like by hand.
-          "[&_svg_path]:[stroke-dasharray:23] [&_svg_path]:[stroke-dashoffset:-23] [&_svg_path]:transition-[stroke-dashoffset] [&_svg_path]:duration-fast [&_svg_path]:ease-entrance data-checked:[&_svg_path]:[stroke-dashoffset:0] data-indeterminate:[&_svg_path]:[stroke-dashoffset:0] data-checked:[&_svg_path]:duration-slow"
+          // mid-draw uncheck reverse cleanly instead of jumping. The path
+          // starts at the left end, so the tick draws from its short stroke up
+          // to the long one, like by hand.
+          "[&_svg_path]:[stroke-dasharray:26] [&_svg_path]:[stroke-dashoffset:26] [&_svg_path]:transition-[stroke-dashoffset] [&_svg_path]:duration-fast [&_svg_path]:ease-entrance data-checked:[&_svg_path]:[stroke-dashoffset:0] data-indeterminate:[&_svg_path]:[stroke-dashoffset:0] data-checked:[&_svg_path]:duration-slow"
         )}
       >
-        {/* the roles checkboxCheck / checkboxIndeterminate (ui/icon-provider.tsx) draw Lucide heavier so the mark reads at 16 px: 3 on lucide's 24 grid for the check (about 1.75 px at 14 px), 4 for the minus, a short bar that looks thinner than the check at the same weight */}
+        {/* the roles checkboxCheck / checkboxIndeterminate (ui/icon-provider.tsx) draw heavier so the mark reads at 16 px: 3 on the 24 grid for the check (about 1.75 px at 14 px), 4 for the minus, a short bar that looks thinner than the check at the same weight */}
         <Icon name="checkboxCheck" />
         <Icon name="checkboxIndeterminate" />
       </CheckboxPrimitive.Indicator>
